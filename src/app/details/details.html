@@ -1,0 +1,22 @@
+<div class="container my-4">
+  <div class="card shadow-sm border-0">
+    <img
+      src="img/{{product?.Image}}"
+      class="card-img-top img-fluid"
+      alt="{{product?.name}}"
+      style="object-fit: cover"
+    />
+    <div class="card-body">
+      <h4 class="card-title fw-semibold text-primary">{{product?.name}}</h4>
+      <p class="card-text text-muted mb-3">{{product?.description}}</p>
+      <div class="d-flex justify-content-end">
+        <span class="text-success fw-bold h5">Price: {{product?.price}}$</span>
+      </div>
+      <div class="d-flex justify-content-end">
+        <button class="btn btn-primary" (click)="AddToCart()">
+          Add To Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

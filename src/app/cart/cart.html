@@ -1,0 +1,60 @@
+<div class="container py-4">
+  <h1 class="mb-4">Your Cart</h1>
+
+  @if (cart.length > 0) { @for (item of cart; track item.id) {
+  <div class="row mb-4 border-bottom pb-3 align-items-center">
+    <div class="col-md-3">
+      <img
+        src="img/{{item.Image}}"
+        class="img-fluid rounded"
+        alt="{{ item.name }}"
+      />
+    </div>
+    <div class="col-md-6">
+      <h5>{{ item.name }}</h5>
+      <p class="text-muted mb-1">{{ item.mdescription }}</p>
+      <p class="mb-0">Price: <strong>€{{ item.price }}</strong></p>
+      <p class="mb-0">Quantity: <strong>{{ item.quantity }}</strong></p>
+    </div>
+    <div class="col-md-3 text-end">
+      <p class="mb-0">Subtotal:</p>
+      <h5>€{{ item.price * item.quantity }}</h5>
+    </div>
+  </div>
+  }
+
+  <div class="row justify-content-end">
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm">
+        <h4 class="mb-3">Billing Summary</h4>
+        <p class="mb-1">Total: <strong>€{{ total.toFixed(2) }}</strong></p>
+        <p class="mb-1">
+          Service Fee (10%): <strong>€{{ serviceFee.toFixed(2) }}</strong>
+        </p>
+        <p class="mb-1">
+          Subtotal with Service:
+          <strong>€{{ subtotalWithService.toFixed(2) }}</strong>
+        </p>
+
+        @if (total > 40) {
+        <hr />
+        <p class="mb-1 text-success">
+          🎉 Discount (15%): <strong>-€{{ discountAmount.toFixed(2) }}</strong>
+        </p>
+        <h5 class="text-success">
+          New Total: €{{ discountedTotal.toFixed(2) }}
+        </h5>
+        }
+
+        <button class="btn btn-success btn-lg mt-3 w-100">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="alert alert-info text-center" role="alert">
+    🛒 Your cart is empty.
+  </div>
+  }
+</div>

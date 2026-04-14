@@ -1,0 +1,46 @@
+<div class="container py-5">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    @for (value of HTMLproducts; track value.id) {
+    <div class="col">
+      <div
+        class="card h-100 shadow-sm rounded"
+        [ngClass]="{ 'opacity-50': !value.availability }"
+      >
+        <img
+          src="img/{{value.Image}}"
+          class="card-img-top rounded-top"
+          alt="{{value.name}}"
+        />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{value.name}}</h5>
+          <p class="card-text text-muted flex-grow-1">{{value.mdescription}}</p>
+          <h6 class="card-subtitle mb-2">
+            Price: <strong>{{value.price}}$</strong>
+          </h6>
+          <h6
+            class="card-subtitle mb-3 text-{{value.availability ? 'success' : 'danger'}}"
+          >
+            Availability: {{value.availability ? 'In stock' : 'Out of stock'}}
+          </h6>
+
+          <a
+            routerLink="/details/{{value.id}}"
+            class="btn btn-primary mb-2"
+            [class.disabled]="!value.availability"
+            [style.pointer-events]="!value.availability ? 'none' : 'auto'"
+            >View More Details</a
+          >
+
+          <button
+            class="btn btn-outline-primary"
+            (click)="AddToCart(value)"
+            [disabled]="!value.availability"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
